@@ -4,7 +4,7 @@
 
 **iOS 26–style Liquid Glass components for React — with motion tuned against frame-by-frame measurements of the real thing.**
 
-[**Live demo**](https://USERNAME.github.io/liquid-glass-web/) · [中文说明](README.zh-CN.md)
+[**Live demo**](https://diiiiiiylan.github.io/liquid-glass-web/) · [中文说明](README.zh-CN.md)
 
 <img src="docs/demo.gif" alt="Liquid Glass demo: menu, switch, slider, popover, sheet, light and dark" width="720">
 

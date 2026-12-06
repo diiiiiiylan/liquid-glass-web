@@ -4,7 +4,7 @@
 
 **React 版 iOS 26 液态玻璃组件：动画手感按真机逐帧测量的数据调过。**
 
-[**在线演示**](https://USERNAME.github.io/liquid-glass-web/) · [English](README.md)
+[**在线演示**](https://diiiiiiylan.github.io/liquid-glass-web/) · [English](README.md)
 
 <img src="docs/demo.gif" alt="演示：下拉菜单、开关、滑块、弹出框、面板、深浅色" width="720">
 
