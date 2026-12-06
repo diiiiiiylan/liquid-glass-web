@@ -199,3 +199,39 @@
 /* 设置面板的行：普通字体，不用等宽 */
 .ksheet .env { font: 13.5px/1.4 var(--ui); padding: 9px 12px; }
 .ksheet .env .k { width: 240px; }
+
+/* ===== 开场宣传片 ===== */
+.intro { position: fixed; inset: 0; z-index: 100; background: #000; overflow: hidden; color: #fff; transition: opacity .6s var(--ease), transform .7s var(--ease), filter .6s ease; }
+.intro.ileave { opacity: 0; transform: scale(1.06); filter: blur(12px); pointer-events: none; }
+.iart { opacity: 0; transform-origin: 50% 50%; inset: auto; left: 50%; top: 50%; width: 1100px; height: 760px; margin: -380px 0 0 -550px; }
+.ihero { position: absolute; left: 0; right: 0; top: 50%; margin: -.6em 0 0; text-align: center; font-size: min(13vw, 168px); font-weight: 700; line-height: 1.2;
+         letter-spacing: .06em; opacity: 0; white-space: nowrap; background: linear-gradient(180deg, #fff 30%, #b9c3d6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.isub { position: absolute; left: 0; right: 0; top: 50%; text-align: center; font-size: min(3.4vw, 40px); font-weight: 600; color: rgba(235,235,245,.72); opacity: 0; letter-spacing: -.01em; }
+.intro.win { width: auto; height: auto; border-radius: 0; box-shadow: none; }
+.ilens { position: absolute; inset: 0; z-index: 3; visibility: hidden; pointer-events: none; }
+.imag { position: absolute; inset: 0; clip-path: ellipse(var(--rx) var(--ry) at var(--cx) var(--cy)); background: #000; }
+.imz { position: absolute; inset: 0; transform-origin: var(--cx) var(--cy); transform: scale(1.22); }
+.imag .ihero { opacity: 1; }
+.ifr { background: none; mix-blend-mode: screen; mask: radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy), transparent 74%, #000 100%); }
+.ifr .ihero { background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.ifr.r .imz { transform: scale(1.255); } .ifr.r .ihero { color: rgba(255,60,90,.75); }
+.ifr.b .imz { transform: scale(1.185); } .ifr.b .ihero { color: rgba(60,140,255,.85); }
+.ishade { position: absolute; inset: 0; clip-path: ellipse(var(--rx) var(--ry) at var(--cx) var(--cy));
+          background: radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy), rgba(255,255,255,.03) 55%, rgba(0,0,0,.35) 100%); }
+.ilensrim { position: absolute; left: 0; top: 0; border-radius: 50%; z-index: 4; visibility: hidden; pointer-events: none; transform-origin: 50% 50%; will-change: transform;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.28), inset 2px 3px 0 -1px rgba(255,255,255,.55), inset -2px -3px 0 -1px rgba(255,255,255,.18), inset 0 0 40px rgba(255,255,255,.05), 0 24px 60px rgba(0,0,0,.5);
+            background: radial-gradient(60% 40% at 32% 18%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%); }
+.icluster { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 26px; visibility: hidden; transform-origin: 50% 60%; z-index: 2; }
+.irow { display: flex; align-items: center; gap: 22px; }
+.icard { opacity: 0; display: flex; align-items: center; }
+.iword { position: absolute; inset: 0; display: grid; place-items: center; font-size: min(8.4vw, 112px); font-weight: 700; letter-spacing: -.03em; visibility: hidden; z-index: 5; pointer-events: none;
+         background: linear-gradient(180deg, #fff 35%, #c9d3e6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ifin { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; visibility: hidden; z-index: 6; }
+.ifin-t { font-size: min(6vw, 84px); font-weight: 700; letter-spacing: -.035em; opacity: 0; background: linear-gradient(180deg, #fff 35%, #c9d3e6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ifin-s { font-size: min(1.8vw, 21px); color: rgba(235,235,245,.7); opacity: 0; margin-bottom: 18px; }
+.ifin-b { display: flex; gap: 14px; opacity: 0; }
+.iskip { position: absolute; right: 28px; bottom: 24px; z-index: 7; font-size: 13px; color: rgba(235,235,245,.6); opacity: 0; padding: 8px 12px; transition: color .2s; }
+.iskip:hover { color: #fff; }
+.gin { display: contents; }
+.gin > .win { animation: gin .8s var(--ease) both; }
+@keyframes gin { from { opacity: 0; transform: scale(.97); filter: blur(10px); } }

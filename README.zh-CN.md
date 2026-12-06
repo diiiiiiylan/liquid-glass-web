@@ -6,9 +6,15 @@
 
 [**在线演示**](https://diiiiiiylan.github.io/liquid-glass-web/) · [English](README.md)
 
+<img src="docs/intro.gif" alt="一颗玻璃水珠放大 Liquid Glass 字样" width="860">
+
+<sub>▶ 20 秒宣传片：[docs/intro.mp4](docs/intro.mp4)。它在[在线演示](https://diiiiiiylan.github.io/liquid-glass-web/)里是实时跑出来的，不是预先渲染的视频。</sub>
+
+<br>
+
 <img src="docs/demo.gif" alt="演示：下拉菜单、开关、滑块、弹出框、面板、深浅色" width="720">
 
-<sub>高清视频：[docs/demo.mp4](docs/demo.mp4)</sub>
+<sub>实际操作：[docs/demo.mp4](docs/demo.mp4)</sub>
 
 </div>
 

@@ -6,9 +6,15 @@
 
 [**Live demo**](https://diiiiiiylan.github.io/liquid-glass-web/) · [中文说明](README.zh-CN.md)
 
+<img src="docs/intro.gif" alt="A glass droplet magnifies the words Liquid Glass" width="860">
+
+<sub>▶ Watch the 20-second film: [docs/intro.mp4](docs/intro.mp4) — it plays live in the [demo](https://diiiiiiylan.github.io/liquid-glass-web/), every pixel real glass, nothing pre-rendered.</sub>
+
+<br>
+
 <img src="docs/demo.gif" alt="Liquid Glass demo: menu, switch, slider, popover, sheet, light and dark" width="720">
 
-<sub>Full-quality video: [docs/demo.mp4](docs/demo.mp4)</sub>
+<sub>Hands-on: [docs/demo.mp4](docs/demo.mp4)</sub>
 
 </div>
 
