@@ -1,0 +1,201 @@
+/* ===== 液态玻璃组件（Kit.jsx）===== */
+.glass.kit { position: relative; z-index: auto; }
+/* 浮层（菜单、面板）要压在所有东西上面：选择器写得比上一条更具体 */
+.glass.kit.kmorph { position: absolute; z-index: 40; }
+.glass.kit.ksheet { position: absolute; z-index: 51; }
+/* 普通按钮：和导航条一样垫一层很淡的深色，压在亮的画面上字也看得清 */
+.kbtn:not(.tint):not(.stop) { background: rgb(var(--g) / var(--ta)); }
+.kbtn:not(.tint):not(.stop):hover { background: rgb(var(--g) / calc(var(--ta) - .06)); }
+
+/* 按钮：平时玻璃胶囊；按住时边线更亮、高光跟着手指 */
+.kbtn { height: 40px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: none; white-space: nowrap;
+        font-size: 15px; font-weight: 600; color: rgba(255,255,255,.95); transform-origin: 50% 50%; touch-action: none;
+        box-shadow: inset 0 0 0 var(--hair) rgba(255,255,255, calc(.22 + .16 * var(--press, 0))), inset var(--hair) calc(var(--hair) * 2) 0 rgba(255,255,255, calc(.38 + .22 * var(--press, 0))),
+                    inset calc(var(--hair) * -1) calc(var(--hair) * -2) 0 rgba(255,255,255, calc(.14 + .1 * var(--press, 0))), 0 8px 28px rgba(0,0,0,.22), 0 1px 2px rgba(0,0,0,.18); }
+.kbtn.sm { height: 30px; padding: 0 13px; font-size: 13px; font-weight: 600; }
+.kbtn:disabled { opacity: .45; cursor: default; }
+.ktrig { display: inline-flex; align-items: center; gap: 8px; }
+.kmt { color: rgba(235,235,245,.62); font-weight: 500; }
+
+/* 圆钮水珠：玻璃（折射）+ 白色圆钮（平时）+ 细亮边（按住时） */
+.klens { position: absolute; left: 0; top: 0; z-index: 2; border-radius: 0; box-shadow: none; pointer-events: none; transform-origin: 50% 50%;
+         background: transparent !important; --hl: 0; visibility: hidden; }
+.kwhite { position: absolute; left: 0; top: 0; z-index: 3; border-radius: 999px; background: #fff; pointer-events: none; transform-origin: 50% 50%;
+          box-shadow: 0 1px 3px rgba(0,0,0,.26), 0 0 0 .5px rgba(0,0,0,.05); }
+.krim { position: absolute; left: 0; top: 0; z-index: 4; border-radius: 999px; pointer-events: none; transform-origin: 50% 50%; opacity: 0;
+        box-shadow: inset 0 0 0 var(--hair) rgba(255,255,255,.42), inset var(--hair) calc(var(--hair) * 2) 0 rgba(255,255,255,.6), inset calc(var(--hair) * -1) calc(var(--hair) * -2) 0 rgba(255,255,255,.28); }
+
+/* 开关：轨道颜色跟着圆钮的位置从灰过渡到蓝 */
+.ksw { position: relative; width: 63px; height: 28px; border-radius: 14px; flex: none; touch-action: none;
+       background: color-mix(in srgb, var(--blue) calc(var(--f, 0) * 100%), rgba(120,120,128,.36)); }
+.ksw:disabled { opacity: .4; cursor: default; }
+
+/* 滑块 */
+.kslider { position: relative; height: 38px; flex: none; touch-action: none; cursor: pointer; outline: none; }
+.kslider:focus-visible .ktrack { outline: 2px solid var(--blue); outline-offset: 5px; }
+.ktrack { position: absolute; left: 0; right: 0; top: 16px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.24); overflow: hidden; }
+.kfill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); }
+
+/* 搜索框 */
+.ksearch { height: 40px; padding: 0 10px 0 14px; display: flex; align-items: center; gap: 8px; box-sizing: border-box; cursor: text;
+           color: rgba(235,235,245,.6); background: rgb(var(--g) / calc(var(--ta) + .04)); transform-origin: 50% 50%; }
+.ksearch:hover { background: rgb(var(--g) / var(--ta)); }
+.ksearch input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; padding: 0; background: none; font: inherit; font-size: 15px; color: var(--t1); user-select: text; }
+.ksearch input::placeholder { color: rgba(235,235,245,.42); }
+.ksearch:focus-within { box-shadow: inset 0 0 0 var(--hair) rgba(255,255,255,.36), inset var(--hair) calc(var(--hair) * 2) 0 rgba(255,255,255,.52), inset calc(var(--hair) * -1) calc(var(--hair) * -2) 0 rgba(255,255,255,.2), 0 8px 28px rgba(0,0,0,.22); }
+.kclear { display: grid; place-items: center; width: 22px; height: 22px; flex: none; }
+
+/* 从按钮长出来的浮层：和按钮同一种玻璃（同样的底色、模糊、边线），展开后阴影稍微深一点 */
+.kmorph { position: absolute; left: 0; top: 0; z-index: 40; overflow: hidden; box-sizing: border-box;
+          background: rgb(var(--g) / var(--ta)) !important;
+          box-shadow: var(--rim), 0 calc(8px + 10px * var(--p, 0)) calc(28px + 20px * var(--p, 0)) rgba(0,0,0, calc(.22 + .14 * var(--p, 0))), 0 1px 2px rgba(0,0,0,.18); }
+.kmlab { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: none; white-space: nowrap;
+         font-size: 14px; font-weight: 600; color: rgba(255,255,255,.95); }
+.kmin { position: absolute; left: 0; top: 0; }
+.kmenu { padding: 6px; display: flex; flex-direction: column; }
+.kmenu .it { height: 34px; border-radius: 17px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 10px; font-size: 13.5px; text-align: left;
+             text-shadow: 0 1px 3px rgba(0,0,0,.5); transition: background-color .12s ease; }   /* 外框 24 − 内边距 6 = 18，比半高还大，所以选项高亮是胶囊（和外框同心） */
+.kmenu .it:hover { background: var(--blue); }
+.kmenu .it .ck { width: 14px; flex: none; display: grid; place-items: center; }
+.kpop { text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+
+/* 滑块水珠里放大的那份轨道 */
+.kmagw { position: absolute; inset: 0; z-index: 1; pointer-events: none; visibility: hidden; }
+.kmagi { position: absolute; inset: 0; }
+.kpop { padding: 16px 18px 14px; }
+.kpop .kpt { font-size: 15px; font-weight: 600; }
+.kpop p { margin: 6px 0 10px; font-size: 13px; line-height: 1.55; color: rgba(235,235,245,.7); }
+.kprow { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; padding: 6px 0; }
+.kpbtns { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+/* 底部面板 */
+.kscrim { position: absolute; inset: 0; z-index: 50; background: rgba(0,0,0,.36); }
+.ksheet { position: absolute; left: 0; top: 0; z-index: 51; overflow: hidden; box-sizing: border-box; text-shadow: 0 1px 3px rgba(0,0,0,.5);
+          box-shadow: var(--rim), 0 calc(8px + 14px * var(--p, 0)) calc(28px + 30px * var(--p, 0)) rgba(0,0,0, calc(.22 + .16 * var(--p, 0))), 0 1px 2px rgba(0,0,0,.18); }
+.ksin { position: absolute; left: 0; top: 0; }
+.ksbody { height: 100%; display: flex; flex-direction: column; }
+.ksdrag { flex: none; cursor: grab; touch-action: none; }
+.ksdrag:active { cursor: grabbing; }
+/* 面板里的搜索框：一块浅色底，不折射 */
+.ksearch.flat { background: rgba(255,255,255,.08); box-shadow: none; }
+.ksearch.flat:hover { background: rgba(255,255,255,.1); }
+.ksearch.flat:focus-within { box-shadow: inset 0 0 0 var(--hair) rgba(255,255,255,.3); }
+.kgrab { height: 26px; flex: none; display: grid; place-items: center; cursor: grab; touch-action: none; }
+.kgrab span { width: 38px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.32); }
+.kshead { display: flex; align-items: center; gap: 12px; padding: 0 18px 12px; }
+.kshead h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.kshead small { color: var(--t3); font-size: 12.5px; }
+.kshead .kbtn { margin-left: auto; }
+.kssearch { padding: 0 18px 10px; }
+.kslist { flex: 1; overflow-y: auto; padding: 0 8px 12px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+
+/* 展示页 */
+.gal .shade { background-color: rgba(0,0,0,.16); }
+.navwrap.inl { position: relative; top: 0; flex: none; }
+.gtitle { position: absolute; left: 48px; top: 22px; z-index: 11; font-size: 22px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.ggrid { position: absolute; left: 48px; right: 48px; top: 82px; z-index: 11; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 56px; }
+.gcell { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gcell.wide { grid-column: 1 / -1; }
+.glab { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.84); text-shadow: 0 1px 8px rgba(0,0,0,.75); }
+.grow { display: flex; align-items: center; gap: 14px; min-height: 50px; }
+.gsw { display: inline-flex; align-items: center; gap: 10px; margin-right: 16px; font-size: 13.5px; font-weight: 500; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.gval { font-size: 13px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.88); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
+/* 菜单刚展开时，鼠标还停在原来按钮的位置：先不高亮，鼠标动了才高亮 */
+.kmorph[data-fresh] .kmenu .it:hover { background: none; }
+
+/* 按住不放滑到选项上：那一项高亮（这时鼠标被按钮"抓着"，普通的悬停不会变，所以单独标记） */
+.kmenu .it[data-hot] { background: var(--blue); }
+.kmorph[data-drag] .kmenu .it:hover:not([data-hot]) { background: none; }
+
+/* Apple 的连续圆角：圆弧从离角 1.528×半径 的地方就开始慢慢弯，比普通圆角更顺、更"弧"。
+   在 CSS 里等于：圆角写成 1.528 倍，再用 superellipse(1.7) 把最尖的地方拉回到原来的位置 */
+
+/* 组件上的亮光：平时没有；按下时从手指下面亮起来，跟着手指走，松手慢慢退掉（Apple："从指尖下面亮起，扩散到整个元素"）。
+   浮层（菜单、弹出框、底部面板）不亮——以前鼠标放上去时左上角会冒出一块固定的高光，就是这个 */
+.glass.kit::after { background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.34), rgba(255,255,255,.1) 55%, rgba(255,255,255,0) 100%);
+                    opacity: var(--press, 0); transition: opacity .45s ease; }
+.glass.kit:hover { --hl: 0; }
+.glass.kit.kmorph::after, .glass.kit.ksheet::after { display: none; }
+.glass.kit[data-down]::after { transition-duration: .12s; }   /* 按下时亮得快，松手退得慢 */
+.kscroll { scrollbar-width: none; }
+.kscroll::-webkit-scrollbar { display: none; }
+.kbar { position: absolute; right: 5px; top: 0; width: 3px; border-radius: 2px; background: rgba(255,255,255,.42); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+
+/* ===== 深色 / 浅色 =====
+   --g 玻璃自己的颜色，--ta 它有多浓，--lum 透过玻璃看到的画面提亮多少（Apple 的玻璃会微微发亮、发白），--solid 面板拉满时的实色 */
+:root { --g: 72 72 78; --ta: var(--tint); --lum: 1.06; --solid: rgb(28 28 30); --fgc: 255 255 255; }
+.gtheme { position: absolute; right: 48px; top: 16px; z-index: 11; }
+
+:root[data-theme="light"] { --g: 255 255 255; --ta: calc(var(--tint) * 1.2 + .14); --lum: 1.1; --solid: rgb(242 242 247); --fgc: 0 0 0;
+  --t1: #000; --t2: rgba(60,60,67,.6); --t3: rgba(60,60,67,.3);
+  --rim: inset 0 0 0 var(--hair) rgba(0,0,0,.06), inset var(--hair) calc(var(--hair) * 2) 0 rgba(255,255,255,.9), inset calc(var(--hair) * -1) calc(var(--hair) * -2) 0 rgba(255,255,255,.55); }
+[data-theme="light"] body { color: #000; }
+[data-theme="light"] .gal .shade { background-image: none; background-color: transparent; }   /* 浅色壁纸本身够亮，不用再铺白 */
+[data-theme="light"] .gtitle, [data-theme="light"] .glab, [data-theme="light"] .gsw, [data-theme="light"] .gval,
+[data-theme="light"] .kmenu .it, [data-theme="light"] .kpop, [data-theme="light"] .ksheet, [data-theme="light"] .tabs .tab { text-shadow: none; }
+[data-theme="light"] .gtitle { color: #000; }
+[data-theme="light"] .glab { color: rgba(0,0,0,.62); }
+[data-theme="light"] .gsw, [data-theme="light"] .gval { color: rgba(0,0,0,.85); }
+[data-theme="light"] .kbtn:not(.tint):not(.stop), [data-theme="light"] .kmlab { color: rgba(0,0,0,.88); }
+[data-theme="light"] .kbtn:not(.tint):not(.stop) { box-shadow: var(--rim), 0 6px 20px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06); }
+[data-theme="light"] .kmt { color: rgba(60,60,67,.6); }
+[data-theme="light"] .kmenu .it:hover, [data-theme="light"] .kmenu .it[data-hot] { color: #fff; }
+[data-theme="light"] .kmorph[data-fresh] .kmenu .it:hover, [data-theme="light"] .kmorph[data-drag] .kmenu .it:hover:not([data-hot]) { color: inherit; }
+[data-theme="light"] .kmorph, [data-theme="light"] .ksheet { box-shadow: var(--rim), 0 calc(8px + 10px * var(--p, 0)) calc(28px + 20px * var(--p, 0)) rgba(0,0,0, calc(.08 + .08 * var(--p, 0))), 0 1px 2px rgba(0,0,0,.06); }
+[data-theme="light"] .kpop p { color: rgba(60,60,67,.75); }
+[data-theme="light"] .ksearch { color: rgba(60,60,67,.6); box-shadow: var(--rim), 0 6px 20px rgba(0,0,0,.08); }
+[data-theme="light"] .ksearch input::placeholder { color: rgba(60,60,67,.5); }
+[data-theme="light"] .ksearch.flat { background: rgba(120,120,128,.12); box-shadow: none; }
+[data-theme="light"] .ksw { background: color-mix(in srgb, var(--blue) calc(var(--f, 0) * 100%), rgba(120,120,128,.16)); }
+[data-theme="light"] .ktrack { background: rgba(120,120,128,.2); }
+[data-theme="light"] .kgrab span { background: rgba(60,60,67,.3); }
+[data-theme="light"] .env:nth-child(odd) { background: rgba(0,0,0,.03); }
+[data-theme="light"] .kbar { background: rgba(0,0,0,.3); }
+[data-theme="light"] .kscrim { background: rgba(0,0,0,.2); }
+[data-theme="light"] .tabs.top .tab, [data-theme="light"] .tabs.mag .tab, [data-theme="light"] .tabs .tab:hover { color: #000 !important; }
+[data-theme="light"] .navrim { box-shadow: var(--rim), 0 6px 20px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06); }
+:root[data-theme="light"] .gal { --blue: #007AFF; }
+
+/* 展示页铺满整个窗口：四周不再露出黑边 */
+.win.gal { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+/* 没有标题栏时：按住最上面这一条可以拖动窗口（右上角的深浅色切换照常能点） */
+.gdrag { position: absolute; left: 0; right: 0; top: 0; height: 60px; z-index: 10; app-region: drag; -webkit-app-region: drag; }
+.gtitle { pointer-events: none; }
+.gtheme { app-region: no-drag; -webkit-app-region: no-drag; }
+
+/* Mac 式窗口按钮：红 关闭、黄 最小化、绿 放大；鼠标移到这一组上才显示符号 */
+.glights { position: absolute; left: 20px; top: 18px; z-index: 12; display: flex; gap: 8px; }
+.gl { width: 12px; height: 12px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.18); }
+.gl.close { background: #FF5F57; } .gl.min { background: #FEBC2E; } .gl.zoom { background: #28C840; }
+.gl svg { width: 12px; height: 12px; stroke: rgba(0,0,0,.55); stroke-width: 1.2; stroke-linecap: round; fill: none; opacity: 0; transition: opacity .12s ease; }
+.glights:hover .gl svg { opacity: 1; }
+.gl:active { filter: brightness(.85); }
+.gl:focus-visible { outline: none; }
+/* 有窗口按钮时，标题和内容往下让一点 */
+.glights ~ .gtitle { top: 42px; }
+.glights ~ .ggrid { top: 98px; }
+/* 有窗口按钮时：深浅色切换贴到右上角，和左边红黄绿按钮在同一条水平线上 */
+.glights ~ .gtheme { right: 16px; top: 6px; }
+
+/* ===== 背景：纯代码画的彩色光斑和几道弧形光带（原创，不用任何图片），玻璃折射要有花纹才看得出来 ===== */
+.art { position: absolute; inset: 0; overflow: hidden; background: #050816; }
+.art i { position: absolute; border-radius: 50%; filter: blur(2px); }
+.art i:nth-child(1) { width: 900px; height: 900px; left: 300px; top: -260px; background: radial-gradient(closest-side, #2f6bff 0%, #1b3fd6 45%, rgba(20,40,180,0) 100%); }
+.art i:nth-child(2) { width: 700px; height: 700px; left: -220px; top: 260px; background: radial-gradient(closest-side, #7a3cff 0%, rgba(90,40,220,.55) 50%, rgba(60,20,160,0) 100%); }
+.art i:nth-child(3) { width: 620px; height: 620px; left: 720px; top: 360px; background: radial-gradient(closest-side, #00c2ff 0%, rgba(0,140,255,.5) 50%, rgba(0,90,200,0) 100%); }
+.art i:nth-child(4) { width: 1300px; height: 1300px; left: -120px; top: 120px; filter: none;
+  background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0 46px, rgba(160,200,255,.22) 47px 48px, rgba(255,255,255,0) 49px 92px); mask: radial-gradient(closest-side, #000 40%, transparent 75%); }
+.art i:nth-child(5) { width: 1000px; height: 1000px; left: 520px; top: -420px; filter: none;
+  background: repeating-conic-gradient(from 10deg at 50% 50%, rgba(255,255,255,0) 0 7deg, rgba(190,220,255,.16) 7.4deg 8deg, rgba(255,255,255,0) 8.4deg 15deg); mask: radial-gradient(closest-side, #000 30%, transparent 80%); }
+[data-theme="light"] .art { background: #f3eef0; }
+[data-theme="light"] .art i:nth-child(1) { background: radial-gradient(closest-side, #ffc6d6 0%, rgba(255,190,210,.6) 50%, rgba(255,190,210,0) 100%); }
+[data-theme="light"] .art i:nth-child(2) { background: radial-gradient(closest-side, #c9c2ff 0%, rgba(200,190,255,.55) 50%, rgba(200,190,255,0) 100%); }
+[data-theme="light"] .art i:nth-child(3) { background: radial-gradient(closest-side, #ffd9b3 0%, rgba(255,215,180,.55) 50%, rgba(255,215,180,0) 100%); }
+[data-theme="light"] .art i:nth-child(4) { background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0 46px, rgba(255,255,255,.7) 47px 48px, rgba(255,255,255,0) 49px 92px); }
+[data-theme="light"] .art i:nth-child(5) { background: repeating-conic-gradient(from 10deg at 50% 50%, rgba(255,255,255,0) 0 7deg, rgba(255,255,255,.55) 7.4deg 8deg, rgba(255,255,255,0) 8.4deg 15deg); }
+/* 右上角：语言 + 深浅色两个切换并排 */
+.gtheme { display: flex; gap: 10px; }
+/* 设置面板的行：普通字体，不用等宽 */
+.ksheet .env { font: 13.5px/1.4 var(--ui); padding: 9px 12px; }
+.ksheet .env .k { width: 240px; }

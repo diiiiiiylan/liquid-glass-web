@@ -1,0 +1,29 @@
+{
+  "name": "liquid-glass-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  },
+  "description": "iOS 26-style Liquid Glass components for React, with motion tuned against frame-by-frame measurements of native iOS.",
+  "license": "MIT",
+  "keywords": [
+    "liquid-glass",
+    "ios26",
+    "glassmorphism",
+    "react",
+    "ui",
+    "apple",
+    "components"
+  ]
+}
